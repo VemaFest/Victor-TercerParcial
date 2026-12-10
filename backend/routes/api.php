@@ -17,3 +17,6 @@ Route::post('/productos', [ProductoController::class, 'store']);
 
 Route::put('/productos/{id}', [ProductoController::class, 'update'])
     ->whereNumber('id');
+
+Route::delete('/productos/{id}', [ProductoController::class, 'destroy'])
+    ->whereNumber('id');
