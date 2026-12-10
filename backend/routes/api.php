@@ -12,3 +12,5 @@ Route::get('/user', function (Request $request) {
 Route::get('/productos', [ProductoController::class, 'index']);
 Route::get('/productos/{id}', [ProductoController::class, 'show'])
     ->whereNumber('id');
+
+Route::post('/productos', [ProductoController::class, 'store']);
