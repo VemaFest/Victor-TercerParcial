@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+use Illuminate\Support\Facades\Hash;
+
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -15,11 +17,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $user = User::where('email', 'admin@clase.test')->first();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (!$user) {
+            $user = new User();
+        }
+
+        $user->name = 'Administrador de practica';
+        $user->email = 'admin@clase.test';
+        $user->username = 'admin';
+        $user->password = Hash::make('12345678');
+        $user->save();
     }
+
 }
+
+
