@@ -38,4 +38,24 @@ class ProductoController extends Controller
 
         return response()->json($producto, 201);
     }
+
+public function update(Request $request, int $id)
+    {
+        $producto = Producto::findOrFail($id);
+
+        $datos = $request->validate([
+            'codigo' => ['required', 'regex:/^[0-9]{20}$/', Rule::unique('productos', 'codigo')->ignore($producto)],
+            'nombre' => ['required', 'string', 'max:100'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0'],
+            'stock' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $producto->codigo = $datos['codigo'];
+        $producto->nombre = $datos['nombre'];
+        $producto->precio = $datos['precio'];
+        $producto->stock = $datos['stock'];
+        $producto->save();
+
+        return response()->json($producto, 200);
+    }
 }

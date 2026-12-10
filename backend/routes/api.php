@@ -14,3 +14,6 @@ Route::get('/productos/{id}', [ProductoController::class, 'show'])
     ->whereNumber('id');
 
 Route::post('/productos', [ProductoController::class, 'store']);
+
+Route::put('/productos/{id}', [ProductoController::class, 'update'])
+    ->whereNumber('id');
